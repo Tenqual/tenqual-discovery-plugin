@@ -10,6 +10,11 @@ Each row is intentionally independent so it can be copied into marketplace revie
 | `tenqual_get_tender` | Yes | No | No | `tenders:read` | Retrieves one source-backed notice. |
 | `tenqual_list_matches` | Yes | No | No | `alerts:read` | Lists customer-visible Low, Medium, and High matches. |
 | `tenqual_list_alerts` | Yes | No | No | `alerts:read` | Lists current workspace alert definitions. |
+| `tenqual_get_match_evaluation` | Yes | No | No | `alerts:read` | Reads a visible saved evaluation. |
+| `tenqual_list_opportunities` | Yes | No | No | `events:read` | Groups authorized alert associations and changes. |
+| `tenqual_preview_alert_draft` | No | No | No | `alerts:write` | Queues a bounded preview for a reviewed draft. |
+| `tenqual_save_alert_draft` | No | Yes | Yes | `alerts:manage` | Creates or edits an alert and can activate delivery with confirmation. |
+| `tenqual_set_webhook_alerts` | No | Yes | Yes | `integrations:write` | Changes an endpoint selection with explicit approval. |
 | `tenqual_get_usage` | Yes | No | No | `usage:read` | Reads current evaluation entitlement and consumption. |
 | `tenqual_get_tender_documents` | Yes | No | No | `documents:read` | Lists clean document metadata for a visible matched tender. |
 | `tenqual_list_delivery_events` | Yes | No | No | `events:read` | Reads paginated delivery events without redelivery. |
