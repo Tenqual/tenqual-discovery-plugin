@@ -21,12 +21,11 @@ Explain inactive alerts as:
 ## Procedure
 
 1. Use `tenqual_draft_alert` when the user gives a natural-language business description and wants Tenqual to suggest alert criteria.
-2. Use `tenqual_estimate_alert` before creating or updating an alert when criteria are available.
-3. Before calling `tenqual_create_alert`, ask whether the user wants to create the alert inactive for review or activate it immediately.
-4. Prefer inactive-for-review creation unless the user clearly confirms immediate activation or external delivery.
-5. If the alert will be active immediately or will configure email recipients, set `confirm_external_delivery` only after the user explicitly confirms that change.
-6. Do not imply that inactive alerts are already producing new matches or deliveries.
-7. Use `tenqual_update_alert` to activate, deactivate, or edit existing alerts, and ask for explicit confirmation before applying changes.
+2. Poll `tenqual_get_alert_draft` until ready. Let the user review the criteria, markets and treatment of uncertain notices. Use `tenqual_preview_alert_draft` to inspect real examples. Reuse its draft ID when polling. The legacy keyword estimate is only a comparison and cannot predict daily workload.
+3. Explain the selected email, API and webhook destinations. Ask whether to save inactive or activate immediately. A webhook needs an active endpoint subscribed to that alert. Daily pull also needs the API feed.
+4. Prefer `tenqual_save_alert_draft` with the approved draft ID to retain semantic queries. Use one stable request key per operation, including retries. The default is inactive with API only. Confirm external delivery before enabling. For edits, supply the original alert ID and expected version. Omit channel settings to keep them or supply all three to replace them.
+5. For explicit definitions or older servers, `tenqual_create_alert` defaults to active. Set `enabled=false` for inactive creation. An omitted email list on active create uses the verified creator. Pass `email_recipients=[]` for no email. Confirm delivery before setting `confirm_external_delivery`. Use `tenqual_update_alert` with the current version for existing alerts.
+6. Use `tenqual_list_opportunities` for one tender with all relevant alert matches. Preserve each match ID and reason, including document changes. Save each feed cursor separately. Use `tenqual_list_delivery_events` for existing individual event consumers.
 
 ## Safety
 
